@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IT Support Form</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      background-image: linear-gradient(135deg, #151111bb, #f7f4ea), url('https://example.com/your-background-image.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+    .form-container {
+      max-width: 400px;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      padding: 30px;
+    }
+    .form-title {
+      color: #b71c1c;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .form-label-custom {
+      color: #b71c1c;
+      font-weight: 600;
+    }
+    .toggle-button {
+      border: none;
+      background: none;
+      color: #ffeb3b;
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2 class="form-title" id="formTitle">IT SUPPORT</h2>
+    <form id="userForm">
+      <div class="mb-3" id="fullNameGroup" >
+        <label for="fullName" class="form-label form-label-custom">Full Name</label>
+        <input type="text" class="form-control" id="fullName" name="fullName" placeholder="Enter full name" />
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label form-label-custom">Email address</label>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required />
+      </div>
+      <div class="mb-3">
+        <label for="password" class="form-label form-label-custom">Password</label>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required />
+      </div>
+      <div class="mb-3" id="confirmPasswordGroup" >
+        <label for="confirmPassword" class="form-label form-label-custom">Confirm Password</label>
+        <input type="password" class="form-control" id="confirmPassword" name="confirmPassword" placeholder="Confirm your password" />
+      </div>
+      <button type="submit" class="btn btn-warning w-100"  id="submitBtn">Sign In</button>
+    </form>
+    <p >
+      <span id="toggleText">Don't have an account? </span>
+      <button class="toggle-button" id="toggleFormBtn">Create Account</button>
+    </p>
+  </div>
+
+<script>
+  const formTitle = document.getElementById('formTitle');
+  const fullNameGroup = document.getElementById('fullNameGroup');
+  const confirmPasswordGroup = document.getElementById('confirmPasswordGroup');
+  const toggleText = document.getElementById('toggleText');
+  const toggleFormBtn = document.getElementById('toggleFormBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const userForm = document.getElementById('userForm');
+
+  let isLogin = true;
+
+  function toggleForm() {
+    isLogin = !isLogin;
+    if (isLogin) {
+      formTitle.textContent = 'IT SUPPORT';
+      fullNameGroup.style.display = 'none';
+      confirmPasswordGroup.style.display = 'none';
+      submitBtn.textContent = 'Sign In';
+      toggleText.textContent = "Don't have an account? ";
+      toggleFormBtn.textContent = 'Create Account';
+      clearFields();
+    } else {
+      formTitle.textContent = 'Create Your Account';
+      fullNameGroup.style.display = 'block';
+      confirmPasswordGroup.style.display = 'block';
+      submitBtn.textContent = 'Create Account';
+      toggleText.textContent = 'Already have an account? ';
+      toggleFormBtn.textContent = 'Sign In';
+      clearFields();
+    }
+  }
+
+  function clearFields() {
+    userForm.reset();
+  }
+
+  toggleFormBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    toggleForm();
+  });
+
+  userForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    if (!isLogin) {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+      if (password !== confirmPassword) {
+        alert('Passwords do not match');
+        return;
+      }
+    }
+
+    if (isLogin) {
+      alert('Signing In...');
+      // handle sign in logic here
+    } else {
+      alert('Creating Account...');
+      // handle create account logic here
+    }
+
+    userForm.reset();
+  });
+</script>
+</body>
+</html>

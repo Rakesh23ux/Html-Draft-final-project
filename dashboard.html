@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech Mahindra Dashboard</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 230px;
+      height: 100vh;
+      background-color: #000;
+      color: #fff;
+      padding: 1.5rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transition: width 0.3s ease;
+    }
+
+    .sidebar h4, .sidebar h5 {
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .sidebar h4 { color: #adb5bd; }
+    .sidebar h5 { color: #dc3545; margin-bottom: 2rem; }
+
+    .sidebar nav a {
+      color: #f8f9fa;
+      text-decoration: none;
+      font-size: 1rem;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .sidebar nav a:hover,
+    .sidebar nav a.active {
+      background-color: #dc3545;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    /* Main Layout */
+    main {
+      margin-left: 230px;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar-custom {
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .navbar-custom span {
+      font-weight: 600;
+      color: #b71c1c;
+      font-size: 1.25rem;
+    }
+
+    /* Dashboard */
+    .content-container {
+      flex-grow: 1;
+      padding: 2rem;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      border: none;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-logout {
+      border-radius: 6px;
+      font-weight: 600;
+      border-color: #dc3545;
+      color: #dc3545;
+      transition: all 0.2s ease;
+    }
+
+    .btn-logout:hover {
+      background-color: #dc3545;
+      color: #fff;
+    }
+
+    /* IT Ticketing Section */
+    .card-profile {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .card-profile:hover {
+      transform: translateY(-3px);
+    }
+
+    .profile-icon {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: #f1f1f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px auto;
+    }
+
+    .badge-status {
+      background-color: #d4edda;
+      color: #198754;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-around;
+        position: static;
+      }
+
+      main { margin-left: 0; }
+      .content-container { padding: 1rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <div
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h4>Tech</h4>
+      <h5>Mahindra</h5>
+      <nav>
+        <a href="#" class="active">🏠 Dashboard</a>
+        <a href="#">🎫 Tickets</a>
+        <a href="#">👥 Users</a>
+        <a href="#">⚙️ Settings</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Top Navbar -->
+      <nav class="navbar-custom mb-4">
+        <span>Admin Dashboard</span>
+        <button type="button" class="btn btn-outline-danger btn-logout">Logout</button>
+      </nav>
+
+      <!-- Dashboard Overview -->
+      <div class="content-container container-fluid">
+        <h3 class="fw-bold text-dark">Welcome, Admin 👋</h3>
+        <p class="text-muted mb-4">Here’s an overview of your IT system’s current performance.</p>
+
+        <div class="row g-4 mb-5">
+          <div class="col-md-4">
+            <div class="card bg-primary text-white">
+              <div class="card-body">
+                <h5 class="card-title">Open Tickets</h5>
+                <p class="card-text fs-3 fw-semibold">23</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="card bg-success text-white">
+              <div class="card-body">
+                <h5 class="card-title">Resolved Issues</h5>
+                <p class="card-text fs-3 fw-semibold">78</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4 position-relative">
+            <div class="card bg-warning text-dark position-relative">
+              <div class="card-body">
+                <h5 class="card-title">Pending Approvals</h5>
+                <p class="card-text fs-3 fw-semibold">5</p>
+                <div id="spinner" role="status">
+                  <div class="spinner-grow text-danger"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- IT Ticketing Section -->
+        <div class="card card-profile text-center p-4 mb-5">
+          <div class="profile-icon">
+            <i class="bi bi-person fs-1"></i>
+          </div>
+          <h5>Manage Tickets and Permissions</h5>
+          <a href="#" class="text-decoration-none text-primary fw-semibold">More Details...</a>
+        </div>
+
+        <h3 class="fw-bold mb-3">Tickets</h3>
+        <div class="table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>73f5</td>
+                <td class="text-danger fw-semibold">Issue</td>
+                <td>we need IT</td>
+                <td><span class="badge badge-status">in-progress</span></td>
+                <td><span class="badge text-bg-primary">high</span></td>
+                <td><button class="btn btn-light border shadow-sm">View</button></td>
+              </tr>
+              <tr>
+                <td>8ece</td>
+                <td class="text-danger fw-semibold">Issue</td>
+                <td>send det</td>
+                <td><span class="badge badge-status">in-progress</span></td>
+                <td><span class="badge text-bg-warning">medium</span></td>
+                <td><button class="btn btn-light border shadow-sm">View</button></td>
+              </tr>
+              <tr>
+                <td>d795</td>
+                <td class="text-danger fw-semibold">Issue</td>
+                <td>4445</td>
+                <td><span class="badge badge-status">in-progress</span></td>
+                <td><span class="badge text-bg-primary">high</span></td>
+                <td><button class="btn btn-light border shadow-sm">View</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

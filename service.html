@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tech Mahindra - Services</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: "Poppins", Arial, sans-serif;
+      background-color: #f8f9fa;
+      color: #212529;
+    }
+
+    #services {
+      background: linear-gradient(135deg, #ffffff, #f4f5f7);
+      padding: 4rem 0;
+    }
+
+    .icon-circle {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      border: none;
+      border-radius: 1rem;
+      transition: all 0.35s ease;
+      background-color: #fff;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .progress {
+      height: 8px;
+      border-radius: 5px;
+    }
+
+    .list-group-item {
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #dc3545;
+    }
+
+    .fw-bold {
+      font-weight: 600 !important;
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2>Our Core Services</h2>
+        <p class="text-muted fs-5">
+          Powering efficient IT operations with smart ticket tracking, approvals, and resolutions.
+        </p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Ticket Management -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card shadow-lg service-card">
+            <div class="card-body text-center">
+              <div class="icon-circle bg-danger bg-opacity-25 text-danger mb-3">
+                <i class="fa-solid fa-ticket fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Ticket Management</h5>
+              <p class="text-muted mb-3">
+                Centralized system for creating, assigning, and tracking IT tickets in real time.
+              </p>
+              <div class="text-start">
+                <div class="d-flex justify-content-between">
+                  <span>Open Tickets</span><span class="fw-bold text-danger">28</span>
+                </div>
+                <div class="progress mb-2"><div class="progress-bar bg-danger w-40" ></div></div>
+
+                <div class="d-flex justify-content-between">
+                  <span>In Progress</span><span class="fw-bold text-warning ">17</span>
+                </div>
+                <div class="progress mb-2"><div class="progress-bar bg-warning " ></div></div>
+
+                <div class="d-flex justify-content-between">
+                  <span>Resolved</span><span class="fw-bold text-success ">134</span>
+                </div>
+                <div class="progress"><div class="progress-bar bg-success" ></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Approvals & Resolutions -->
+        <div class="col-lg-4 col-md-6">
+          <div class="card shadow-lg service-card">
+            <div class="card-body text-center">
+              <div class="icon-circle bg-success bg-opacity-25 text-success mb-3">
+                <i class="fa-solid fa-circle-check fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Approvals & Resolutions</h5>
+              <p class="text-muted mb-3">
+                Streamlined workflow for quicker approvals, automated resolutions, and consistent service quality.
+              </p>
+              <div class="table-responsive">
+                <table class="table table-sm text-center align-middle">
+                  <thead class="table-success text-dark">
+                    <tr>
+                      <th>Type</th>
+                      <th>Count</th>
+                      <th>Rate</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Auto-Resolved</td><td>58</td><td>89%</td></tr>
+                    <tr><td>Manually Approved</td><td>24</td><td>72%</td></tr>
+                    <tr><td>Escalated</td><td>6</td><td>9%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending & Monitoring -->
+        <div class="col-lg-4 col-md-12">
+          <div class="card shadow-lg service-card">
+            <div class="card-body text-center">
+              <div class="icon-circle bg-warning bg-opacity-25 text-warning mb-3">
+                <i class="fa-solid fa-clock fa-2x"></i>
+              </div>
+              <h5 class="fw-bold">Pending & Monitoring</h5>
+              <p class="text-muted mb-3">
+                Real-time insight into pending tickets, priority levels, and team performance monitoring.
+              </p>
+              <ul class="list-group text-start shadow-sm rounded">
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  High Priority
+                  <span class="badge bg-danger rounded-pill">5</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Medium Priority
+                  <span class="badge bg-warning text-dark rounded-pill">11</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  Low Priority
+                  <span class="badge bg-success rounded-pill">9</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap & Font Awesome JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+</body>
+</html>
